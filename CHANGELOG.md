@@ -9,6 +9,10 @@ every such change is listed under **Output changes**.
 ## [Unreleased]
 
 ### Added
+- A `charge` column in `--csv` / `--parquet` and `to_dataframe`, next to
+  `multiplicity`: each structure's total charge as parsed from the output
+  (Gaussian, ORCA, Q-Chem, xtb, ASE extxyz). `ThermoResult` has a matching
+  `charge` field (issue #137).
 - `filetype` in the `--- # FORMAT` block of a legacy `--graph` PES file:
   `filetype : svg` (or a list such as `png,svg`, or `pdf`) writes
   `Rxn_profile_<name>.<ext>` for each type, SVG with its text kept as

@@ -321,6 +321,18 @@ def test_to_dataframe_keeps_the_imaginary_frequencies():
     assert df.loc[1, "n_imag"] == 1
 
 
+def test_to_dataframe_has_the_charge_next_to_the_multiplicity():
+    """Issue #137: the CSV carries each structure's total charge."""
+    pytest.importorskip("pandas")
+    rs = compute_batch([WATER_HF, os.path.join(G16, "04_benzene_radical_cation.log"),
+                        os.path.join(G16, "16_o2_superoxide_anion.log")])
+    df = to_dataframe(rs)
+    assert list(df["charge"]) == [0, 1, -1]
+    assert list(df["multiplicity"]) == [1, 2, 2]
+    cols = list(df.columns)
+    assert cols.index("charge") == cols.index("multiplicity") - 1
+
+
 def test_to_dataframe_values_match_results():
     pytest.importorskip("pandas")
     rs = compute_batch([WATER_HF])

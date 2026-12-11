@@ -64,6 +64,7 @@ class ThermoResult:
     point_group: Optional[str]
     symmno: Optional[int]
     linear_mol: bool
+    charge: Optional[int]
     multiplicity: Optional[int]
     job_type: Optional[str]
     level_of_theory: Optional[str]
@@ -337,6 +338,7 @@ def bbe_to_result(
         point_group=(getattr(bbe, "point_group", None) or (getattr(qc, "point_group", None) if qc else None)),
         symmno=(getattr(bbe, "symmno", None) or (getattr(qc, "symmno", None) if qc else None)),
         linear_mol=bool(getattr(qc, "linear_mol", False)) if qc else False,
+        charge=getattr(qc, "charge", None) if qc else None,
         multiplicity=getattr(qc, "multiplicity", None) if qc else None,
         job_type=getattr(qc, "job_type", None) if qc else None,
         level_of_theory=level_of_theory,
