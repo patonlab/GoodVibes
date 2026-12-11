@@ -40,6 +40,7 @@ class ThermoResult:
     point_group: str | None
     symmno: int | None
     linear_mol: bool
+    charge: int | None              # total charge, as parsed
     multiplicity: int | None
     job_type: str | None
     level_of_theory: str | None
