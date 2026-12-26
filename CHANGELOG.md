@@ -290,6 +290,12 @@ every such change is listed under **Output changes**.
 - `calc_bbe.qcdata`: the parsed input is kept on the result.
 
 ### Fixed
+- The density of nitromethane in `solvents.json` was 1.382 g/mL, which is its
+  refractive index; it is now 1.1371 g/mL at 20 °C (CRC Handbook of
+  Chemistry and Physics, 94th ed., p. 3-414). This changes the solvent
+  concentration that `--media nitromethane` uses from 22.6 to 18.6 mol/L.
+- The density of o-xylene in `solvents.json` was 0.897 g/mL; it is now
+  0.8801 g/mL at 20 °C (Merck Index, 2013, p. 1867).
 - The ZPE scale factor (`--zpe-vscal`, `zpe_scale_factor`, or Truhlar's
   `zpe_fac` when the factors are looked up) now reaches H, qh-H, G and
   qh-G. Before, it only changed the ZPE column: the ZPE inside H and G
