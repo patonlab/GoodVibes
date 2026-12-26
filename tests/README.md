@@ -63,7 +63,7 @@ by hand when modules are added.
 | `test_io_xtb.py` | 20 | Tests for parsing xtb output files using goodvibes.io. |
 | `test_issue_114_ase_zpe.py` | 6 | Regression tests for issue #114 (ASE extxyz ingest and the ZPE gate). |
 | `test_json_output.py` | 12 | Tests for the --json structured output flag. |
-| `test_media.py` | 15 | Tests for the --media / --freespace CLI flags and the goodvibes.media module. |
+| `test_media.py` | 16 | Tests for the --media / --freespace CLI flags and the goodvibes.media module. |
 | `test_modules.py` | 27 | Unit tests for extracted modules: utils, validation. |
 | `test_output_rendering.py` | 35 | Direct unit tests for goodvibes.output rendering helpers. |
 | `test_parse_data_truncated.py` | 1 | Regression test: parse_data on a Gaussian output with no route section. |

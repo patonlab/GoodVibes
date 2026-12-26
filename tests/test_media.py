@@ -41,6 +41,11 @@ def test_lookup_solvent_known(alias):
     assert density > 0
 
 
+def test_lookup_solvent_nitromethane_density():
+    """CRC Handbook (94th ed., p. 3-414): 1.1371 g/mL at 20 °C."""
+    assert lookup_solvent('meno2') == (61.04, 1.1371)
+
+
 def test_lookup_solvent_unknown_raises():
     """Unknown solvent names raise ValueError with a helpful message."""
     with pytest.raises(ValueError, match="Unknown solvent"):
